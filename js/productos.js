@@ -245,6 +245,12 @@ window.DONASOL = {
       tamanos: [{ t: '5 u.', clave: 'microfibras' }]
     },
     {
+      id: 'repasador-fajinador', cat: 'textil', nombre: 'Repasador Fajinador',
+      img: 'img/productos/repasador-fajinador.jpg', cover: true,
+      desc: 'De microfibra, de 45 × 50 cm. Para secar y fajinar vajilla, copas y cubiertos.',
+      tamanos: [{ t: '5 u.', clave: 'repasador-fajinador' }]
+    },
+    {
       id: 'guantes-negros', cat: 'textil', nombre: 'Guantes de Látex Negros',
       img: 'img/productos/guantes-negros-latex.jpg', zoom: 1.05,
       desc: 'Ultra resistentes, para tareas pesadas. Excelente agarre en seco y mojado. Para industria, mantenimiento y construcción.',
