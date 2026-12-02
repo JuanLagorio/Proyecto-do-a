@@ -133,13 +133,13 @@ window.DONASOL = {
       tamanos: [{ t: '5 L', clave: 'vinagre_5L' }, { t: '10 L', clave: 'vinagre_10L' }]
     },
     {
-      id: 'bolsas-residuos-100x120', cat: 'limpieza', nombre: 'Bolsas de Residuos 1 × 1,20',
+      id: 'bolsas-residuos-100x120', cat: 'limpieza', nombre: 'Bolsas de Residuos 1 × 1,20 m',
       img: 'img/productos/bolsas-residuos.jpg',
       desc: 'Bolsas negras grandes, de 1 × 1,20 m, para contenedores y tachos grandes. Se venden por kilo.',
       tamanos: [{ t: '1 kg', clave: 'bolsas-residuos-100x120' }]
     },
     {
-      id: 'bolsas-residuos-52x60', cat: 'limpieza', nombre: 'Bolsas de Residuos 52 × 60',
+      id: 'bolsas-residuos-52x60', cat: 'limpieza', nombre: 'Bolsas de Residuos 52 × 60 cm',
       img: 'img/productos/bolsas-residuos.jpg',
       desc: 'Bolsas negras de 52 × 60 cm, para la papelera y el tacho de la cocina. Se venden por kilo.',
       tamanos: [{ t: '1 kg', clave: 'bolsas-residuos-52x60' }]
