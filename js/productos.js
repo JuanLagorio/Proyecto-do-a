@@ -331,9 +331,8 @@ window.DONASOL = {
     }
   ],
 
-  /* Kits de a litro: botellas de 1 L que NO están en la tienda online
-     (ahí se venden bidones). Se compran en el local o se encargan por
-     WhatsApp: el botón de la tarjeta los suma al pedido.
+  /* Kits de a litro: se piden desde la web como cualquier producto (el
+     botón de la tarjeta los suma al pedido) o se compran en el local.
      Como esos tamaños no figuran en el panel, el precio va acá.
      · color       → rojo, tinta, sol o verde (la cabeza de la tarjeta)
      · sello       → texto chico arriba del precio, en el sello ("Precio")
