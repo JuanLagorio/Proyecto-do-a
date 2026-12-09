@@ -351,30 +351,29 @@ window.DONASOL = {
     {
       id: 'cocina', nombre: 'Kit Cocina', para: 'Para la cocina', lema: 'Cuatro productos de 1 L', color: 'rojo',
       precio: 450, porSeparado: 546,
-      desc: 'Platos, mesadas y grasa: shampoo para platos y ollas, desengrasante con gatillo para horno, campana y plancha, multiuso cítrico para mesadas y mesas, y lavandina para piletas y trapos.',
-      items: ['Shampoo', 'Desengrasante con gatillo', 'Multiuso cítrico', 'Lavandina'],
-      incluye: 'shampoo, desengrasante con gatillo, multiuso cítrico y lavandina (1 L c/u)'
+      desc: 'Platos, mesadas y grasa: shampoo para platos y ollas, desengrasante para horno, campana y plancha, multiuso cítrico para mesadas y mesas, y lavandina para piletas y trapos.',
+      items: ['Shampoo', 'Desengrasante', 'Multiuso cítrico', 'Lavandina'],
+      incluye: 'shampoo, desengrasante, multiuso cítrico y lavandina (1 L c/u)'
     },
     {
       id: 'bano-ropa', nombre: 'Kit Baño y Ropa', para: 'Para el baño y la ropa', lema: 'Cinco productos', color: 'sol',
       precio: 690, porSeparado: 1101,
-      desc: 'Manos, baño, ropa y perfume: shampoo para manos con válvula para el lavamanos, desodorante bactericida para inodoro, pisos y baño, Ideal Dúo para el lavarropas, perfumador textil para ropa, cortinas y sillones, y vinagre de limpieza para el sarro de las canillas.',
-      items: [{ p: 'Shampoo para manos con válvula', t: '500 ml' }, 'Desodorante bactericida', 'Ideal Dúo', 'Perfumador textil', 'Vinagre de limpieza'],
-      incluye: 'shampoo para manos con válvula (500 ml), desodorante bactericida, Ideal Dúo, perfumador textil y vinagre de limpieza (1 L c/u)'
+      desc: 'Manos, baño, ropa y perfume: shampoo para manos para el lavamanos, desodorante bactericida para inodoro, pisos y baño, Ideal Dúo para el lavarropas, perfumador textil para ropa, cortinas y sillones, y vinagre de limpieza para el sarro de las canillas.',
+      items: [{ p: 'Shampoo para manos', t: '500 ml' }, 'Desodorante bactericida', 'Ideal Dúo', 'Perfumador textil', 'Vinagre de limpieza'],
+      incluye: 'shampoo para manos (500 ml), desodorante bactericida, Ideal Dúo, perfumador textil y vinagre de limpieza (1 L c/u)'
     },
     {
       id: 'los-dos', nombre: 'Los dos: Cocina + Baño y Ropa', para: 'Llevá los dos', lema: 'Nueve productos', color: 'rojo',
       precio: 1050,
       desc: 'Los 9 productos, con el desengrasante, el shampoo para manos y el perfumador: el Kit Cocina y el Kit Baño y Ropa juntos, a mejor precio.',
-      combo: ['cocina', 'bano-ropa'],
-      nota: { titulo: '¿Tenés comercio?', texto: 'Si en 30 días pedís $ 2.000 o más con reparto, te descontamos lo que pagaste por el kit, hasta $ 590.' }
+      combo: ['cocina', 'bano-ropa']
     },
     {
       id: 'colores', nombre: 'Sistema 5 Colores', para: 'Ordená tu limpieza', lema: 'Un color para cada zona', color: 'tinta',
       precio: 990, porSeparado: 1095,
       desc: 'Un color por zona: nadie limpia la cocina con el paño del baño. Trae 5 productos de 1 L, 5 microfibras de colores y un cartel.',
-      items: [['Inodoros', 'Lavandina', 'rojo'], ['Resto del baño', 'Desodorante bactericida', 'naranja'], ['Cocina', 'Desengrasante con gatillo', 'amarillo'], ['Mesas y general', 'Multiuso cítrico', 'verde'], ['Vidrios y espejos', 'Limpiavidrios con gatillo', 'azul']],
-      incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante con gatillo, multiuso cítrico y limpiavidrios con gatillo), 5 microfibras de colores y cartel'
+      items: [['Inodoros', 'Lavandina', 'rojo'], ['Resto del baño', 'Desodorante bactericida', 'naranja'], ['Cocina', 'Desengrasante', 'amarillo'], ['Mesas y general', 'Multiuso cítrico', 'verde'], ['Vidrios y espejos', 'Limpiavidrios', 'azul']],
+      incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante, multiuso cítrico y limpiavidrios), 5 microfibras de colores y cartel'
     },
     {
       id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Disponible desde febrero', color: 'verde',
