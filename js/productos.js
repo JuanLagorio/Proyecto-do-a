@@ -11,6 +11,11 @@
                  en ese panel. Sin precio base se muestra "Consultar".
    · productos → agregá, quitá o editá productos copiando un bloque.
                  `cat` tiene que ser una de las claves de `categorias`.
+   · Botellas (1 L, 500 ml…): no están en el panel, van por encargue o se
+     compran en la fábrica. Son un tamaño más, con su precio puesto acá:
+       { t: '1 L', botella: 99 }                        → precio de la botella
+       { t: '1 L', botella: 259, nota: 'con gatillo' }  → aclaración opcional
+     No quedan elegidas de entrada: la tarjeta abre en el bidón.
    · Opcionales por producto:
        cover: true  → la foto llena el recuadro (para fotos con fondo de color)
        zoom: 1.3    → agranda la foto dentro del recuadro
@@ -64,19 +69,19 @@ window.DONASOL = {
       id: 'multiuso', cat: 'limpieza', nombre: 'Limpiador Multiuso',
       img: 'img/productos/multiuso.jpg',
       desc: 'Limpia, perfuma y desinfecta. Fragancia a manzana para pisos, paredes, azulejos, cerámicas y artefactos de baño.',
-      tamanos: [{ t: '5 L', clave: 'multiuso_5L' }]
+      tamanos: [{ t: '1 L', botella: 149 }, { t: '5 L', clave: 'multiuso_5L' }]
     },
     {
       id: 'multiuso-citrico', cat: 'limpieza', nombre: 'Multiuso Cítrico',
       img: 'img/productos/multiuso-citrico.jpg', zoom: 1.45,
       desc: 'Fragancia cítrica fresca y duradera, con acción desinfectante para una limpieza profunda.',
-      tamanos: [{ t: '5 L', clave: 'mulcit_5L' }, { t: '10 L', clave: 'mulcit_10L' }]
+      tamanos: [{ t: '1 L', botella: 109 }, { t: '5 L', clave: 'mulcit_5L' }, { t: '10 L', clave: 'mulcit_10L' }]
     },
     {
       id: 'limpiador-liquido', cat: 'limpieza', nombre: 'Limpiador Desinfectante',
       img: 'img/productos/limpiador-desinfectante.jpg',
       desc: 'Limpiador líquido de alto poder desinfectante, en base a amonio cuaternario.',
-      tamanos: [{ t: '5 L', clave: 'desinfectante_5L' }, { t: '10 L', clave: 'desinfectante_10L' }]
+      tamanos: [{ t: '1 L', botella: 109 }, { t: '5 L', clave: 'desinfectante_5L' }, { t: '10 L', clave: 'desinfectante_10L' }]
     },
     {
       id: 'amonio-cuaternario', cat: 'limpieza', nombre: 'Amonio Cuaternario',
@@ -88,13 +93,13 @@ window.DONASOL = {
       id: 'limpiavidrios', cat: 'limpieza', nombre: 'Limpia Vidrios',
       img: 'img/productos/limpiavidrios.jpg',
       desc: 'Limpia y deja relucientes cristales y azulejos.',
-      tamanos: [{ t: '2 L', clave: 'limpiavidrios' }]
+      tamanos: [{ t: '1 L', botella: 229, nota: 'con gatillo' }, { t: '2 L', clave: 'limpiavidrios' }]
     },
     {
       id: 'lavandina', cat: 'limpieza', nombre: 'Lavandina',
       img: 'img/productos/lavandina.jpg',
       desc: 'Solución de hipoclorito mayor al 40 %. Blanqueadora y poderosamente desinfectante.',
-      tamanos: [{ t: '10 L', clave: 'lavandina' }]
+      tamanos: [{ t: '1 L', botella: 79 }, { t: '10 L', clave: 'lavandina' }]
     },
     {
       id: 'cremoso', cat: 'limpieza', nombre: 'Limpiador Cremoso',
@@ -106,7 +111,7 @@ window.DONASOL = {
       id: 'desengrasante', cat: 'limpieza', nombre: 'Desengrasante',
       img: 'img/productos/desengrasante.jpg',
       desc: 'Remueve las suciedades y grasas más rebeldes. Para campanas, hornos y cocinas; también limpia motores.',
-      tamanos: [{ t: '5 L', clave: 'desengrasante' }]
+      tamanos: [{ t: '1 L', botella: 259, nota: 'con gatillo' }, { t: '5 L', clave: 'desengrasante' }]
     },
     {
       id: 'soda-caustica', cat: 'limpieza', nombre: 'Soda Cáustica Líquida',
@@ -129,8 +134,8 @@ window.DONASOL = {
     {
       id: 'vinagre', cat: 'limpieza', nombre: 'Vinagre de Limpieza',
       img: 'img/productos/vinagre-recortado.jpg', zoom: 1.5,
-      desc: 'Quita el sarro, desengrasa y elimina olores. Para baños, cocinas, vidrios y azulejos.',
-      tamanos: [{ t: '5 L', clave: 'vinagre_5L' }, { t: '10 L', clave: 'vinagre_10L' }]
+      desc: 'Quita el sarro, desengrasa y elimina olores. Para baños, cocinas, vidrios y azulejos. No mezclar con lavandina.',
+      tamanos: [{ t: '1 L', botella: 69 }, { t: '5 L', clave: 'vinagre_5L' }, { t: '10 L', clave: 'vinagre_10L' }]
     },
     {
       id: 'bolsas-residuos-100x120', cat: 'limpieza', nombre: 'Bolsas de Residuos 1 × 1,20 m',
@@ -150,19 +155,19 @@ window.DONASOL = {
       id: 'detergente', cat: 'lavado', nombre: 'Detergente Líquido',
       img: 'img/productos/detergente.jpg',
       desc: 'Detergente neutro, activo al 10 % o 12 %. Excelente para lavar platos y para muchos otros usos.',
-      tamanos: [{ t: '10 L', clave: 'jabon-ropa' }]
+      tamanos: [{ t: '1 L', botella: 99 }, { t: '10 L', clave: 'jabon-ropa' }]
     },
     {
       id: 'jabon-liquido-economico', cat: 'lavado', nombre: 'Detergente Líquido Económico',
       img: 'img/productos/jabon-liquido-economico.jpg',
       desc: 'La versión económica de nuestro Detergente Líquido. Neutro, para lavar platos y la limpieza de todos los días.',
-      tamanos: [{ t: '10 L', clave: 'jabon-liquido-economico' }]
+      tamanos: [{ t: '1 L', botella: 89 }, { t: '10 L', clave: 'jabon-liquido-economico' }]
     },
     {
       id: 'jabon-lavarropas', cat: 'lavado', nombre: 'Jabón Lavarropas Dúo',
       img: 'img/productos/jabon-lavarropas.jpg',
       desc: 'Espuma controlada, con suavizante y blanqueador óptico. Ideal para cualquier tipo de lavado.',
-      tamanos: [{ t: '5 L', clave: 'ideal_5L' }, { t: '10 L', clave: 'ideal_10L' }]
+      tamanos: [{ t: '1 L', botella: 229 }, { t: '5 L', clave: 'ideal_5L' }, { t: '10 L', clave: 'ideal_10L' }]
     },
     {
       id: 'suavizante', cat: 'lavado', nombre: 'Suavizante',
@@ -194,7 +199,7 @@ window.DONASOL = {
       id: 'shampoo-manos', cat: 'higiene', nombre: 'Shampoo para Manos',
       img: 'img/productos/shampoo-manos-rojo.jpg', zoom: 1.45,
       desc: 'Limpia y desinfecta cuidando tus manos.',
-      tamanos: [{ t: '5 L', clave: 'jabon-manos' }]
+      tamanos: [{ t: '500 ml', botella: 249, nota: 'con válvula' }, { t: '5 L', clave: 'jabon-manos' }]
     },
 
     /* ── Aromas ───────────────────────────────────────────── */
@@ -202,7 +207,7 @@ window.DONASOL = {
       id: 'desodorante', cat: 'aromas', nombre: 'Desodorante Bactericida',
       img: 'img/productos/desodorante.jpg',
       desc: 'Perfume delicioso y muy perdurable. Elimina el 99,9 % de las bacterias.',
-      tamanos: [{ t: '10 L', clave: 'desodorante' }]
+      tamanos: [{ t: '1 L', botella: 119 }, { t: '10 L', clave: 'desodorante' }]
     },
     {
       id: 'esencia', cat: 'aromas', nombre: 'Esencia Desodorante',

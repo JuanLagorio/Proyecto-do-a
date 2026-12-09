@@ -27,7 +27,15 @@
   const tintOf = p => `var(--tint-${p.cat})`;
   const zoomAttr = (p, factor = 1) => p.zoom ? ` style="--z:${(p.zoom * factor).toFixed(2)}"` : '';
   const sizeOk = (id, t) => !!byId[id] && byId[id].tamanos.some(s => s.t === t);
-  const priceOf = (id, t) => { const s = byId[id] && byId[id].tamanos.find(x => x.t === t); return s ? s.precio : null; };
+  const sizeObj = (id, t) => byId[id] && byId[id].tamanos.find(x => x.t === t);
+  const priceOf = (id, t) => { const s = sizeObj(id, t); return s ? s.precio : null; };
+  /* Botellas (1 L, 500 ml…): precio fijo en productos.js, por encargue o en la fábrica */
+  const isBottle = s => !!s && isNum(s.botella);
+  const bottleLine = (id, t) => {
+    const s = sizeObj(id, t);
+    if (!isBottle(s)) return '';
+    return s.nota ? `${s.nota[0].toUpperCase()}${s.nota.slice(1)} · por encargue o en la fábrica` : 'Por encargue o en la fábrica';
+  };
   let hasPrices = false;
 
   /* Kits de a litro: precio fijo, puesto en productos.js (esos tamaños no están en el panel) */
@@ -359,7 +367,9 @@
   let query = '';
   let shownCount = 0;
   const selSize = {};
-  const sizeOf = p => selSize[p.id] && sizeOk(p.id, selSize[p.id]) ? selSize[p.id] : p.tamanos[0].t;
+  // De entrada, el primer tamaño que no sea botella (el bidón)
+  const defSize = p => (p.tamanos.find(s => !isBottle(s)) || p.tamanos[0]).t;
+  const sizeOf = p => selSize[p.id] && sizeOk(p.id, selSize[p.id]) ? selSize[p.id] : defSize(p);
   const isAll = () => active.size === CATS.length;
 
   const buyHTML = (q, label = 'Agregar') => q > 0
@@ -381,6 +391,12 @@
 
   const priceText = (id, t) => { const pr = priceOf(id, t); return isNum(pr) ? money(pr) : 'Consultar'; };
 
+  const bottleHTML = (p, t, cls) => {
+    if (!p.tamanos.some(isBottle)) return '';
+    const b = bottleLine(p.id, t);
+    return `<p class="${cls}"${b ? '' : ' hidden'}>${ICON('i-pin')}<span>${esc(b)}</span></p>`;
+  };
+
   function cardHTML(p, i) {
     const t = sizeOf(p);
     return `
@@ -394,6 +410,7 @@
           <h3 class="card__name" data-act="quick">${esc(p.nombre)}</h3>
           <p class="card__desc">${esc(p.desc)}</p>
           ${sizesHTML(p, t)}
+          ${bottleHTML(p, t, 'card__bottle')}
           <div class="card__foot">
             ${hasPrices ? `<span class="card__price">${priceText(p.id, t)}</span>` : ''}
             <div class="buy">${buyHTML(qtyOf(p.id, t))}</div>
@@ -421,6 +438,8 @@
     card.classList.toggle('in-cart', inCart(p.id));
     const price = $('.card__price', card);
     if (price) price.textContent = priceText(p.id, t);
+    const bottle = $('.card__bottle', card);
+    if (bottle) { const b = bottleLine(p.id, t); bottle.hidden = !b; $('span', bottle).textContent = b; }
   }
 
   const countCat = c => D.productos.filter(p => p.cat === c).length;
@@ -582,6 +601,9 @@
     }
     const pr = priceOf(p.id, t);
     $('#quickPrice').textContent = hasPrices ? (isNum(pr) ? money(pr) : 'Precio a confirmar') : '';
+    const qBottle = $('#quickBottle'), qb = bottleLine(p.id, t);
+    qBottle.hidden = !qb;
+    $('span', qBottle).textContent = qb;
 
     let buy = $('.buy', quickBuy);
     if (!buy || full) {
@@ -960,7 +982,7 @@
           <div class="cart-list__img${p.cover ? ' is-cover' : ''}"><img src="${p.img}" alt=""${zoomAttr(p)}></div>
           <div>
             <p class="cart-list__name">${esc(p.nombre)}</p>
-            <p class="cart-list__meta">${esc(i.t)}${isNum(pr) ? ` · <b>${money(pr * i.q)}</b>` : ''}</p>
+            <p class="cart-list__meta">${esc(i.t)}${isBottle(sizeObj(i.id, i.t)) ? ' · Por encargue' : ''}${isNum(pr) ? ` · <b>${money(pr * i.q)}</b>` : ''}</p>
           </div>
           ${stepperHTML(i.q, p.nombre)}
         </li>`;
@@ -1027,7 +1049,9 @@
         L.push(`• ${i.q} × ${k.nombre} (por encargue)${cost}`);
         L.push(`   Incluye: ${kitText(k)}`);
       } else {
-        L.push(`• ${i.q} × ${byId[i.id].nombre} (${i.t})${cost}`);
+        const s = sizeObj(i.id, i.t);
+        const size = isBottle(s) ? `botella de ${i.t}${s.nota ? ` ${s.nota}` : ''}, por encargue` : i.t;
+        L.push(`• ${i.q} × ${byId[i.id].nombre} (${size})${cost}`);
       }
     });
     L.push('');
@@ -1156,7 +1180,7 @@
   function setPrices(map) {
     if (!map || typeof map !== 'object') return;
     D.productos.forEach(p => p.tamanos.forEach(s => {
-      s.precio = isNum(map[s.clave]) ? map[s.clave] : null;
+      s.precio = isBottle(s) ? s.botella : isNum(map[s.clave]) ? map[s.clave] : null;
     }));
     hasPrices = D.productos.some(p => p.tamanos.some(s => isNum(s.precio)));
   }

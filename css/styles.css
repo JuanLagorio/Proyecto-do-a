@@ -598,6 +598,11 @@ main { overflow-x: clip; }
 .card__foot .buy { flex: 1; }
 
 .sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Botella (1 L, 500 ml…) elegida: va por encargue o en la fábrica */
+.card__bottle, .quick__bottle { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; line-height: 1.3; color: var(--ink-2); }
+.card__bottle .ico, .quick__bottle .ico { flex: none; width: 1.1em; height: 1.1em; color: var(--red); }
+.quick__bottle { margin-top: 6px; font-size: .9rem; }
+.card__bottle[hidden], .quick__bottle[hidden] { display: none; }
 .size {
   padding: .42em .72em; border-radius: 10px;
   border: 1.5px solid var(--line); background: var(--paper); color: var(--ink-2);
