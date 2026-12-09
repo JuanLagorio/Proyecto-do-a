@@ -376,7 +376,7 @@ window.DONASOL = {
       incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante, multiuso cítrico y limpiavidrios), 5 microfibras de colores y cartel'
     },
     {
-      id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Disponible desde febrero', color: 'verde',
+      id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Doña Sol en tu estante', color: 'verde',
       sello: 'La caja', precio: 1010,
       desc: 'Caja de doce botellas de 1 L con exhibidor. Siempre en envase Doña Sol.',
       cantidades: [[4, 'Lavandina'], [4, 'Shampoo'], [2, 'Ideal Dúo'], [2, 'Multiuso cítrico']],
