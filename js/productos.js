@@ -334,7 +334,8 @@ window.DONASOL = {
      · sello       → texto chico arriba del precio, en el sello ("Precio")
      · precio      → lo que sale el kit; porSeparado → opcional, se tacha
      · desc        → opcional, texto debajo de la cabeza
-     · items       → 'producto' o [zona, producto, color de la zona]
+     · items       → 'producto' (de 1 L), { p: producto, t: tamaño } si no
+                     es de 1 L, o [zona, producto, color de la zona]
      · cantidades  → en vez de items: [[cuántas, producto], …]
      · combo       → en vez de items: ids de otros kits que se venden juntos.
                      Ocupa todo el ancho; si no tiene porSeparado, se suma
@@ -345,36 +346,37 @@ window.DONASOL = {
     {
       id: 'cocina', nombre: 'Kit Cocina', para: 'Para la cocina', lema: 'Cuatro productos de 1 L', color: 'rojo',
       precio: 450, porSeparado: 546,
-      desc: 'De la vajilla a la campana, todo brillando: detergente para los platos, desengrasante para hornos y campanas, multiuso para mesadas y pisos, y lavandina para desinfectar.',
-      items: ['Detergente', 'Desengrasante', 'Multiuso', 'Lavandina'],
-      incluye: 'detergente, desengrasante, multiuso y lavandina (1 L c/u)'
+      desc: 'Platos, mesadas y grasa: shampoo para platos y ollas, desengrasante con gatillo para horno, campana y plancha, multiuso cítrico para mesadas y mesas, y lavandina para piletas y trapos.',
+      items: ['Shampoo', 'Desengrasante con gatillo', 'Multiuso cítrico', 'Lavandina'],
+      incluye: 'shampoo, desengrasante con gatillo, multiuso cítrico y lavandina (1 L c/u)'
     },
     {
-      id: 'bano-ropa', nombre: 'Kit Baño y Ropa', para: 'Para el baño y la ropa', lema: 'Cuatro productos de 1 L', color: 'sol',
-      precio: 590, porSeparado: 706,
-      desc: 'Baño desinfectado y perfumado, y ropa limpia en un solo kit: jabón que cuida tus manos, limpiador desinfectante, desodorante bactericida e Ideal Dúo, que lava y suaviza a la vez.',
-      items: ['Jabón de manos', 'Limpiador desinfectante', 'Desodorante bactericida', 'Ideal Dúo'],
-      incluye: 'jabón de manos, limpiador desinfectante, desodorante bactericida e Ideal Dúo (1 L c/u)'
+      id: 'bano-ropa', nombre: 'Kit Baño y Ropa', para: 'Para el baño y la ropa', lema: 'Cinco productos', color: 'sol',
+      precio: 690, porSeparado: 1101,
+      desc: 'Manos, baño, ropa y perfume: shampoo para manos con válvula para el lavamanos, desodorante bactericida para inodoro, pisos y baño, Ideal Dúo para el lavarropas, perfumador textil para ropa, cortinas y sillones, y vinagre de limpieza para el sarro de las canillas.',
+      items: [{ p: 'Shampoo para manos con válvula', t: '500 ml' }, 'Desodorante bactericida', 'Ideal Dúo', 'Perfumador textil', 'Vinagre de limpieza'],
+      incluye: 'shampoo para manos con válvula (500 ml), desodorante bactericida, Ideal Dúo, perfumador textil y vinagre de limpieza (1 L c/u)'
     },
     {
-      id: 'los-dos', nombre: 'Los dos: Cocina + Baño y Ropa', para: 'Llevá los dos', lema: 'Ocho productos de 1 L', color: 'rojo',
-      precio: 950,
-      desc: 'Cocina, baño y ropa resueltos de una vez: el Kit Cocina y el Kit Baño y Ropa juntos, a mejor precio.',
-      combo: ['cocina', 'bano-ropa']
+      id: 'los-dos', nombre: 'Los dos: Cocina + Baño y Ropa', para: 'Llevá los dos', lema: 'Nueve productos', color: 'rojo',
+      precio: 1050,
+      desc: 'Los 9 productos, con el desengrasante, el shampoo para manos y el perfumador: el Kit Cocina y el Kit Baño y Ropa juntos, a mejor precio.',
+      combo: ['cocina', 'bano-ropa'],
+      nota: { titulo: '¿Tenés comercio?', texto: 'Si en 30 días pedís $ 2.000 o más con reparto, te descontamos lo que pagaste por el kit, hasta $ 590.' }
     },
     {
       id: 'colores', nombre: 'Sistema 5 Colores', para: 'Ordená tu limpieza', lema: 'Un color para cada zona', color: 'tinta',
-      precio: 990, porSeparado: 1125,
-      desc: 'Un color por zona: nadie limpia la cocina con el paño del baño. Trae 5 productos de 1 L y 5 microfibras.',
-      items: [['Inodoros', 'Limpiador desinfectante', 'rojo'], ['Resto del baño', 'Desodorante bactericida', 'naranja'], ['Cocina', 'Desengrasante', 'amarillo'], ['Mesas y general', 'Multiuso', 'verde'], ['Vidrios y espejos', 'Limpiavidrios', 'azul']],
-      incluye: '5 botellas de 1 L (limpiador desinfectante, desodorante bactericida, desengrasante, multiuso y limpiavidrios), 5 microfibras y cartel'
+      precio: 990, porSeparado: 1095,
+      desc: 'Un color por zona: nadie limpia la cocina con el paño del baño. Trae 5 productos de 1 L, 5 microfibras de colores y un cartel.',
+      items: [['Inodoros', 'Lavandina', 'rojo'], ['Resto del baño', 'Desodorante bactericida', 'naranja'], ['Cocina', 'Desengrasante con gatillo', 'amarillo'], ['Mesas y general', 'Multiuso cítrico', 'verde'], ['Vidrios y espejos', 'Limpiavidrios con gatillo', 'azul']],
+      incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante con gatillo, multiuso cítrico y limpiavidrios con gatillo), 5 microfibras de colores y cartel'
     },
     {
-      id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Doña Sol en tu estante', color: 'verde',
+      id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Disponible desde febrero', color: 'verde',
       sello: 'La caja', precio: 1010,
-      desc: 'Doce botellas de 1 L. Siempre en envase Doña Sol.',
-      cantidades: [[4, 'Lavandina'], [4, 'Detergente'], [2, 'Ideal Dúo'], [2, 'Multiuso']],
-      incluye: '4 lavandina, 4 detergente, 2 Ideal Dúo y 2 multiuso (1 L c/u) con exhibidor'
+      desc: 'Caja de doce botellas de 1 L con exhibidor. Siempre en envase Doña Sol.',
+      cantidades: [[4, 'Lavandina'], [4, 'Shampoo'], [2, 'Ideal Dúo'], [2, 'Multiuso cítrico']],
+      incluye: '4 lavandina, 4 shampoo, 2 Ideal Dúo y 2 multiuso cítrico (1 L c/u) con exhibidor'
     }
   ],
 

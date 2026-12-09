@@ -41,7 +41,7 @@
   };
   const kitText = k => k.incluye
     || (k.combo ? comboKits(k).map(s => `${s.nombre}: ${kitText(s)}`).join(' + ')
-      : (k.items || []).map(i => Array.isArray(i) ? i[1] : i).join(', '));
+      : (k.items || []).map(i => Array.isArray(i) ? i[1] : i.p || i).join(', '));
 
   const store = {
     get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
@@ -631,7 +631,7 @@
 
   const kitListHTML = items => `<ul class="kit__list">${items.map(it => Array.isArray(it)
         ? `<li class="is-zone" style="--zone:${ZONA[it[2]] || 'var(--line)'}"><span>${esc(it[0])}</span><span>${esc(it[1])}</span></li>`
-        : `<li><span>${esc(it)} <small>1 L</small></span></li>`).join('')}</ul>`;
+        : `<li><span>${esc(it.p || it)} <small>${esc(it.t || '1 L')}</small></span></li>`).join('')}</ul>`;
 
   const kitContentHTML = k => k.combo
     ? `<div class="kit__combo">${comboKits(k).map(s => `
@@ -668,7 +668,7 @@
         <div class="kit__body">
           ${k.desc ? `<p class="kit__desc">${esc(k.desc)}</p>` : ''}
           ${kitContentHTML(k)}
-          ${k.nota ? `<p class="kit__note"><b>${esc(k.nota.titulo)}:</b> ${esc(k.nota.texto)}</p>` : ''}
+          ${k.nota ? `<p class="kit__note"><b>${esc(k.nota.titulo)}${/[?!:.]$/.test(k.nota.titulo) ? '' : ':'}</b> ${esc(k.nota.texto)}</p>` : ''}
         </div>
         <footer class="kit__foot">
           ${kitDealHTML(k)}
