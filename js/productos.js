@@ -69,7 +69,7 @@ window.DONASOL = {
       id: 'multiuso', cat: 'limpieza', nombre: 'Limpiador Multiuso',
       img: 'img/productos/multiuso.jpg',
       desc: 'Limpia, perfuma y desinfecta. Fragancia a manzana para pisos, paredes, azulejos, cerámicas y artefactos de baño.',
-      tamanos: [{ t: '1 L', botella: 149 }, { t: '5 L', clave: 'multiuso_5L' }]
+      tamanos: [{ t: '5 L', clave: 'multiuso_5L' }]
     },
     {
       id: 'multiuso-citrico', cat: 'limpieza', nombre: 'Multiuso Cítrico',
