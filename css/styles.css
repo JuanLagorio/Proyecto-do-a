@@ -207,6 +207,13 @@ main.page-in { animation: pageIn .45s var(--ease); }
 }
 .nav__links a:hover, .nav__links a[aria-current="page"] { color: var(--ink); }
 .nav__links a:hover::after, .nav__links a[aria-current="page"]::after { transform: scaleX(1); }
+/* Etiqueta "Ahorrá" junto a Kits, en el menú y en el menú del celular */
+.nav__badge {
+  display: inline-block; margin-left: 3px; padding: 3px 7px; border-radius: 999px; vertical-align: 2px;
+  background: var(--red); color: #fff;
+  font-family: var(--f-body, inherit); font-size: .62rem; font-weight: 800; font-stretch: 100%; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase;
+}
+.menu__links .nav__badge { margin-left: 8px; padding: 5px 10px; vertical-align: middle; background: var(--sun); color: var(--ink); font-size: .8rem; }
 
 .nav__actions { display: flex; align-items: center; gap: 10px; }
 .nav__burger { display: none; }
@@ -245,6 +252,24 @@ main.page-in { animation: pageIn .45s var(--ease); }
   gap: clamp(24px, 4vw, 64px); align-items: center;
 }
 .hero__copy { position: relative; z-index: 3; container-type: inline-size; }
+
+/* Aviso de los kits arriba del título */
+.hero__promo {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  margin-bottom: 22px; padding: 6px 16px 6px 6px; border-radius: 22px;
+  background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .35);
+  color: #fff; text-decoration: none; font-size: .95rem; font-weight: 600;
+  animation: rise .9s var(--ease) both;
+  transition: background-color .2s;
+}
+.hero__promo:hover { background: rgb(255 255 255 / .24); }
+.hero__promo-tag {
+  padding: 6px 12px; border-radius: 999px; background: var(--sun); color: var(--ink);
+  font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+.hero__promo b { color: var(--sun); font-weight: 800; white-space: nowrap; }
+.hero__promo .ico { width: 1.15em; height: 1.15em; transition: translate .2s var(--ease); }
+.hero__promo:hover .ico { translate: 3px 0; }
 
 .hero__title {
   font-family: var(--f-display);
@@ -842,6 +867,51 @@ main { overflow-x: clip; }
 .clients__thanks { margin-top: 30px; text-align: center; color: var(--red-deep); font-size: 2rem; rotate: -2deg; }
 
 /* Cinta de la portada: dos copias de la lista, se corre la mitad y vuelve a empezar */
+/* ─── Kits en la portada ───────────────────────────────────────── */
+[data-kits-desde], [data-kits-ahorro] { white-space: nowrap; }
+.kitpromo { background: var(--cream); padding-top: 0; }
+.kitpromo__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.kpromo {
+  --focus: var(--ink);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 270px; padding: 22px 22px 20px; border-radius: 26px;
+  background: var(--kc); color: var(--kc-fg); text-decoration: none;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.kpromo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: repeating-conic-gradient(from 0deg at 100% 0%, rgb(255 255 255 / .09) 0deg 5deg, transparent 5deg 12deg);
+}
+.kpromo:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -30px rgb(60 10 0 / .55); }
+.kpromo__save {
+  align-self: flex-start; margin-bottom: 12px; padding: 7px 12px; border-radius: 999px; rotate: -3deg;
+  background: var(--kc-seal); color: var(--kc-seal-fg);
+  font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+.kpromo__name { font-family: var(--f-display); font-weight: 900; font-stretch: 106%; font-size: 1.55rem; line-height: 1.02; letter-spacing: -.03em; }
+.kpromo__lema { font-size: .9rem; font-weight: 600; opacity: .85; }
+.kpromo__price { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.kpromo__price s { font-weight: 700; opacity: .7; }
+.kpromo__price b { font-family: var(--f-display); font-weight: 900; font-size: 2.2rem; line-height: 1; letter-spacing: -.03em; }
+.kpromo__go { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 800; }
+.kpromo__go .ico { width: 1.1em; height: 1.1em; transition: translate .2s var(--ease); }
+.kpromo:hover .kpromo__go .ico { translate: 3px 0; }
+.kitpromo__cta { display: flex; justify-content: center; margin-top: 34px; }
+@media (max-width: 1100px) {
+  .kitpromo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .kitpromo__grid { gap: 12px; }
+  .kpromo { min-height: 220px; padding: 16px 14px 16px; border-radius: 20px; }
+  .kpromo__save { font-size: .62rem; padding: 6px 9px; margin-bottom: 8px; }
+  .kpromo__name { font-size: 1.2rem; }
+  .kpromo__lema { font-size: .8rem; }
+  .kpromo__price b { font-size: 1.6rem; }
+  .kpromo__go { font-size: .8rem; }
+  .hero__promo { font-size: .85rem; }
+}
+
 .logos { background: var(--cream); padding-bottom: clamp(80px, 10vw, 140px); }
 .logos__head { text-align: center; margin-bottom: clamp(26px, 4vw, 42px); }
 .logos__title { font-size: clamp(1.9rem, 1rem + 2.6vw, 3.1rem); }

@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- ?v= : cambiarlo cada vez que se modifique el CSS o el JS, así los
        celulares no mezclan archivos nuevos con otros viejos guardados -->
-  <link rel="stylesheet" href="css/styles.css?v=20261209b">
+  <link rel="stylesheet" href="css/styles.css?v=20261209c">
 
   <script type="application/ld+json">
   {
@@ -90,6 +90,8 @@
 <div class="ticker" aria-label="Novedades">
   <div class="ticker__track">
     <ul class="ticker__list">
+      <li><a href="#kits" data-promo="cinta">Kits de a litro desde <b data-kits-desde>$ 450</b></a></li>
+      <li><a href="#kits" data-promo="cinta">Con los kits ahorrás hasta <b data-kits-ahorro>$ 597</b></a></li>
       <li>Fabricación propia</li>
       <li>Precios directos de fábrica</li>
       <li>Industria uruguaya</li>
@@ -100,6 +102,8 @@
       <li>Lunes a viernes de 8 a 17 h</li>
     </ul>
     <ul class="ticker__list" aria-hidden="true">
+      <li><a href="#kits" tabindex="-1">Kits de a litro desde <b data-kits-desde>$ 450</b></a></li>
+      <li><a href="#kits" tabindex="-1">Con los kits ahorrás hasta <b data-kits-ahorro>$ 597</b></a></li>
       <li>Fabricación propia</li>
       <li>Precios directos de fábrica</li>
       <li>Industria uruguaya</li>
@@ -121,7 +125,7 @@
 
     <nav class="nav__links" aria-label="Principal">
       <a href="#tienda">Productos</a>
-      <a href="#kits">Kits</a>
+      <a href="#kits">Kits <span class="nav__badge">Ahorrá</span></a>
       <a href="#nosotros">Nosotros</a>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#contacto">Contacto</a>
@@ -156,6 +160,11 @@
 
   <div class="wrap hero__grid">
     <div class="hero__copy">
+      <a class="hero__promo" href="#kits" data-promo="portada">
+        <span class="hero__promo-tag">Kits de a litro</span>
+        <span>Desde <b data-kits-desde>$ 450</b> · ahorrás hasta <b data-kits-ahorro>$ 597</b></span>
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
       <h1 class="hero__title">
         <span class="hero__line">Siempre</span>
         <span class="hero__line">rinde</span>
@@ -289,6 +298,22 @@
   </div>
 </section>
 
+<!-- ═══════════ Kits en la portada ═══════════
+     Las tarjetas salen solas de js/productos.js → kits (las que tienen ahorro) -->
+<section class="kitpromo section" data-page="inicio" aria-labelledby="kitPromoTitle">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="kicker">Kits de a litro</p>
+      <h2 class="h2" id="kitPromoTitle">Llevá el kit<br>y ahorrá.</h2>
+      <p class="sec-head__side">Botellas de 1 L armadas para cada parte de la casa, más baratas que por separado: <b>ahorrás hasta <span data-kits-ahorro>$ 597</span></b>. Por encargue o en la fábrica.</p>
+    </header>
+    <div class="kitpromo__grid" id="kitPromo"></div>
+    <div class="kitpromo__cta" data-reveal>
+      <a href="#kits" class="btn btn--red btn--lg" data-promo="portada-seccion">Ver todos los kits <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ Cinta de clientes ═══════════ -->
 <section class="logos" data-page="inicio">
   <header class="wrap logos__head" data-reveal>
@@ -354,9 +379,9 @@
       <p class="shop__intro">Sumá productos a tu pedido y envialo a nuestro WhatsApp con un toque. Te respondemos para confirmar <b>precio, disponibilidad y entrega</b>. Sin registrarte, sin pagar online.</p>
     </header>
 
-    <a class="liter-note" href="#kits">
+    <a class="liter-note" href="#kits" data-promo="tienda">
       <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-      <span><b>¿Lo necesitás de a litro?</b> Tocá <b>1 L</b> en el producto, o llevá un kit listo. Por encargue o en la fábrica.</span>
+      <span><b>¿Lo necesitás de a litro?</b> Tocá <b>1 L</b> en el producto, o llevá un kit y <b>ahorrá hasta <span data-kits-ahorro>$ 597</span></b>. Por encargue o en la fábrica.</span>
       <span class="liter-note__go">Ver kits <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
 
@@ -709,7 +734,7 @@
   <nav class="menu__links" aria-label="Menú móvil">
     <a href="#inicio">Inicio</a>
     <a href="#tienda">Productos</a>
-    <a href="#kits">Kits</a>
+    <a href="#kits">Kits <span class="nav__badge">Ahorrá</span></a>
     <a href="#nosotros">Nosotros</a>
     <a href="#como-pedir">Cómo pedir</a>
     <a href="#contacto">Contacto</a>
@@ -812,7 +837,7 @@
   </div>
 </dialog>
 
-<script src="js/productos.js?v=20261209b"></script>
-<script src="js/app.js?v=20261209b"></script>
+<script src="js/productos.js?v=20261209c"></script>
+<script src="js/app.js?v=20261209c"></script>
 </body>
 </html>

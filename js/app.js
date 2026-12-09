@@ -676,7 +676,7 @@
       ? comboKits(k).map(s => `<i class="kc-${esc(s.color || 'rojo')}"></i>`)
       : zonas.map(z => `<i style="background:${ZONA[z]}"></i>`);
     return `
-      <article class="kit kc-${esc(k.color || 'rojo')}${k.combo ? ' kit--combo' : ''}" data-kit="${esc(k.id)}" data-reveal>
+      <article class="kit kc-${esc(k.color || 'rojo')}${k.combo ? ' kit--combo' : ''}" id="kit-${esc(k.id)}" data-kit="${esc(k.id)}" data-reveal>
         <header class="kit__head">
           <p class="kit__para">${esc(k.para)}</p>
           <h3 class="kit__name">${esc(k.nombre)}</h3>
@@ -699,6 +699,29 @@
         </footer>
       </article>`;
   }).join('');
+
+  /* Promoción de los kits: cinta, portada y tienda. "Desde" y "ahorrás
+     hasta" se calculan con los precios de productos.js. */
+  const kitSave = k => { const s = kitSum(k); return isNum(s) && isNum(k.precio) && s > k.precio ? s - k.precio : 0; };
+  const promoKits = (D.kits || []).filter(kitSave);
+  const kitPrices = (D.kits || []).map(kitPrice).filter(isNum);
+  if (kitPrices.length) $$('[data-kits-desde]').forEach(el => { el.textContent = money(Math.min(...kitPrices)); });
+  if (promoKits.length) $$('[data-kits-ahorro]').forEach(el => { el.textContent = money(Math.max(...promoKits.map(kitSave))); });
+
+  const kitPromo = $('#kitPromo');
+  if (kitPromo) kitPromo.innerHTML = promoKits.map(k => `
+      <a class="kpromo kc-${esc(k.color || 'rojo')}" href="#kit-${esc(k.id)}" data-promo="portada-${esc(k.id)}" data-reveal>
+        <span class="kpromo__save">Ahorrás ${money(kitSave(k))}</span>
+        <span class="kpromo__name">${esc(k.nombre)}</span>
+        <span class="kpromo__lema">${esc(k.lema || k.para)}</span>
+        <span class="kpromo__price"><s>${money(kitSum(k))}</s><b>${money(k.precio)}</b></span>
+        <span class="kpromo__go">Ver el kit ${ICON('i-arrow')}</span>
+      </a>`).join('');
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-promo]');
+    if (a) track('promo_kits', { lugar: a.dataset.promo });
+  });
 
   /* Recarga y botón de encargo por WhatsApp */
   const R = D.recarga;
