@@ -13,8 +13,7 @@
                  `cat` tiene que ser una de las claves de `categorias`.
    · Botellas (1 L, 500 ml…): no están en el panel, van por encargue o se
      compran en la fábrica. Son un tamaño más, con su precio puesto acá:
-       { t: '1 L', botella: 99 }                        → precio de la botella
-       { t: '1 L', botella: 259, nota: 'con gatillo' }  → aclaración opcional
+       { t: '1 L', botella: 99 }   → precio de la botella
      No quedan elegidas de entrada: la tarjeta abre en el bidón.
    · Opcionales por producto:
        cover: true  → la foto llena el recuadro (para fotos con fondo de color)
@@ -93,7 +92,7 @@ window.DONASOL = {
       id: 'limpiavidrios', cat: 'limpieza', nombre: 'Limpia Vidrios',
       img: 'img/productos/limpiavidrios.jpg',
       desc: 'Limpia y deja relucientes cristales y azulejos.',
-      tamanos: [{ t: '1 L', botella: 229, nota: 'con gatillo' }, { t: '2 L', clave: 'limpiavidrios' }]
+      tamanos: [{ t: '1 L', botella: 229 }, { t: '2 L', clave: 'limpiavidrios' }]
     },
     {
       id: 'lavandina', cat: 'limpieza', nombre: 'Lavandina',
@@ -111,7 +110,7 @@ window.DONASOL = {
       id: 'desengrasante', cat: 'limpieza', nombre: 'Desengrasante',
       img: 'img/productos/desengrasante.jpg',
       desc: 'Remueve las suciedades y grasas más rebeldes. Para campanas, hornos y cocinas; también limpia motores.',
-      tamanos: [{ t: '1 L', botella: 259, nota: 'con gatillo' }, { t: '5 L', clave: 'desengrasante' }]
+      tamanos: [{ t: '1 L', botella: 259 }, { t: '5 L', clave: 'desengrasante' }]
     },
     {
       id: 'soda-caustica', cat: 'limpieza', nombre: 'Soda Cáustica Líquida',
@@ -199,7 +198,7 @@ window.DONASOL = {
       id: 'shampoo-manos', cat: 'higiene', nombre: 'Shampoo para Manos',
       img: 'img/productos/shampoo-manos-rojo.jpg', zoom: 1.45,
       desc: 'Limpia y desinfecta cuidando tus manos.',
-      tamanos: [{ t: '500 ml', botella: 249, nota: 'con válvula' }, { t: '5 L', clave: 'jabon-manos' }]
+      tamanos: [{ t: '500 ml', botella: 249 }, { t: '5 L', clave: 'jabon-manos' }]
     },
 
     /* ── Aromas ───────────────────────────────────────────── */
@@ -364,7 +363,7 @@ window.DONASOL = {
     {
       id: 'los-dos', nombre: 'Los dos: Cocina + Baño y Ropa', para: 'Llevá los dos', lema: 'Nueve productos', color: 'rojo',
       precio: 1050,
-      desc: 'Los 9 productos, con el desengrasante, el shampoo para manos y el perfumador: el Kit Cocina y el Kit Baño y Ropa juntos, a mejor precio.',
+      desc: 'El Kit Cocina y el Kit Baño y Ropa juntos.',
       combo: ['cocina', 'bano-ropa']
     },
     {

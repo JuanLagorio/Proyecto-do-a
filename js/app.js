@@ -31,11 +31,7 @@
   const priceOf = (id, t) => { const s = sizeObj(id, t); return s ? s.precio : null; };
   /* Botellas (1 L, 500 ml…): precio fijo en productos.js, por encargue o en la fábrica */
   const isBottle = s => !!s && isNum(s.botella);
-  const bottleLine = (id, t) => {
-    const s = sizeObj(id, t);
-    if (!isBottle(s)) return '';
-    return s.nota ? `${s.nota[0].toUpperCase()}${s.nota.slice(1)} · por encargue o en la fábrica` : 'Por encargue o en la fábrica';
-  };
+  const bottleLine = (id, t) => isBottle(sizeObj(id, t)) ? 'Por encargue o en la fábrica' : '';
   let hasPrices = false;
 
   /* Kits de a litro: precio fijo, puesto en productos.js (esos tamaños no están en el panel) */
@@ -1073,7 +1069,7 @@
         L.push(`   Incluye: ${kitText(k)}`);
       } else {
         const s = sizeObj(i.id, i.t);
-        const size = isBottle(s) ? `botella de ${i.t}${s.nota ? ` ${s.nota}` : ''}, por encargue` : i.t;
+        const size = isBottle(s) ? `botella de ${i.t}, por encargue` : i.t;
         L.push(`• ${i.q} × ${byId[i.id].nombre} (${size})${cost}`);
       }
     });
