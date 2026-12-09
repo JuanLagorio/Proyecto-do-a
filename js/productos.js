@@ -81,7 +81,7 @@ window.DONASOL = {
       id: 'limpiador-liquido', cat: 'limpieza', nombre: 'Limpiador Desinfectante',
       img: 'img/productos/limpiador-desinfectante.jpg',
       desc: 'Limpiador líquido de alto poder desinfectante, en base a amonio cuaternario.',
-      tamanos: [{ t: '1 L', botella: 109 }, { t: '5 L', clave: 'desinfectante_5L' }, { t: '10 L', clave: 'desinfectante_10L' }]
+      tamanos: [{ t: '5 L', clave: 'desinfectante_5L' }, { t: '10 L', clave: 'desinfectante_10L' }]
     },
     {
       id: 'amonio-cuaternario', cat: 'limpieza', nombre: 'Amonio Cuaternario',
