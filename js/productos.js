@@ -274,7 +274,7 @@ window.DONASOL = {
     },
     {
       id: 'guantes-amarillos', cat: 'textil', nombre: 'Guantes de Látex Amarillos',
-      img: 'img/productos/guantes-amarillos-latex.jpg', zoom: 1.05,
+      img: 'img/productos/guantes-amarillos-recortado.jpg', zoom: 1.05,
       desc: 'Látex natural de alta resistencia, clorinados y sin talco. Textura rugosa para mejor agarre en industria alimenticia, química y mantenimiento.',
       tamanos: [{ t: '10 pares', clave: 'guantes-amarillos' }]
     },
