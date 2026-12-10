@@ -83,6 +83,12 @@ window.DONASOL = {
       tamanos: [{ t: '5 L', clave: 'desinfectante_5L' }, { t: '10 L', clave: 'desinfectante_10L' }]
     },
     {
+      id: 'desodorante', cat: 'limpieza', nombre: 'Desodorante Bactericida',
+      img: 'img/productos/desodorante.jpg',
+      desc: 'Perfume delicioso y muy perdurable. Elimina el 99,9 % de las bacterias.',
+      tamanos: [{ t: '1 L', botella: 119 }, { t: '10 L', clave: 'desodorante' }]
+    },
+    {
       id: 'amonio-cuaternario', cat: 'limpieza', nombre: 'Amonio Cuaternario',
       img: 'img/productos/amonio-cuaternario-bidon.jpg',
       desc: 'Desinfectante de amplio espectro, sin olor agresivo. Apto para superficies en contacto con alimentos.',
