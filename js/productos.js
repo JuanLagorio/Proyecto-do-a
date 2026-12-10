@@ -203,12 +203,6 @@ window.DONASOL = {
 
     /* ── Aromas ───────────────────────────────────────────── */
     {
-      id: 'desodorante', cat: 'aromas', nombre: 'Desodorante Bactericida',
-      img: 'img/productos/desodorante.jpg',
-      desc: 'Perfume delicioso y muy perdurable. Elimina el 99,9 % de las bacterias.',
-      tamanos: [{ t: '1 L', botella: 119 }, { t: '10 L', clave: 'desodorante' }]
-    },
-    {
       id: 'esencia', cat: 'aromas', nombre: 'Esencia Desodorante',
       img: 'img/productos/esencia.jpg',
       desc: 'Exquisita fragancia de larga duración.',
