@@ -376,9 +376,9 @@ window.DONASOL = {
     {
       id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Doña Sol en tu estante', color: 'verde',
       sello: 'La caja', precio: 1010,
-      desc: 'Caja de doce botellas de 1 L con exhibidor. Siempre en envase Doña Sol.',
+      desc: 'Caja de doce botellas de 1 L. Siempre en envase Doña Sol.',
       cantidades: [[4, 'Lavandina'], [4, 'Shampoo'], [2, 'Ideal Dúo'], [2, 'Multiuso cítrico']],
-      incluye: '4 lavandina, 4 shampoo, 2 Ideal Dúo y 2 multiuso cítrico (1 L c/u) con exhibidor'
+      incluye: '4 lavandina, 4 shampoo, 2 Ideal Dúo y 2 multiuso cítrico (1 L c/u)'
     }
   ],
 
