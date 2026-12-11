@@ -367,20 +367,20 @@ window.DONASOL = {
       incluye: 'shampoo para manos (500 ml), desodorante bactericida, Ideal Dúo, perfumador textil y vinagre de limpieza (1 L c/u)'
     },
     {
-      id: 'los-dos', img: 'img/productos/kit-los-dos.jpg', nombre: 'Los dos: Cocina + Baño y Ropa', para: 'Llevá los dos', lema: 'Nueve productos', color: 'rojo',
+      id: 'los-dos', img: 'img/productos/kit-los-dos-blanco.jpg', nombre: 'Los dos: Cocina + Baño y Ropa', para: 'Llevá los dos', lema: 'Nueve productos', color: 'rojo',
       precio: 1050,
       desc: 'El Kit Cocina y el Kit Baño y Ropa juntos.',
       combo: ['cocina', 'bano-ropa']
     },
     {
-      id: 'colores', img: 'img/productos/kit-5-colores.jpg', nombre: 'Sistema 5 Colores', para: 'Ordená tu limpieza', lema: 'Un color para cada zona', color: 'tinta',
+      id: 'colores', img: 'img/productos/kit-5-colores-blanco.jpg', nombre: 'Sistema 5 Colores', para: 'Ordená tu limpieza', lema: 'Un color para cada zona', color: 'tinta',
       precio: 990, porSeparado: 1095,
       desc: 'Un color por zona: nadie limpia la cocina con el paño del baño. Trae 5 productos de 1 L y 5 microfibras de colores.',
       items: [['Inodoros', 'Lavandina', 'rojo'], ['Resto del baño', 'Desodorante bactericida', 'naranja'], ['Cocina', 'Desengrasante', 'amarillo'], ['Mesas y general', 'Multiuso cítrico', 'verde'], ['Vidrios y espejos', 'Limpiavidrios', 'azul']],
       incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante, multiuso cítrico y limpiavidrios) y 5 microfibras de colores'
     },
     {
-      id: 'gondola', img: 'img/productos/kit-gondola.jpg', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Doña Sol en tu estante', color: 'verde',
+      id: 'gondola', img: 'img/productos/kit-gondola-blanco.jpg', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Doña Sol en tu estante', color: 'verde',
       sello: 'La caja', precio: 1010,
       desc: 'Caja de doce botellas de 1 L. Siempre en envase Doña Sol.',
       cantidades: [[4, 'Lavandina'], [4, 'Shampoo'], [2, 'Ideal Dúo'], [2, 'Multiuso cítrico']],

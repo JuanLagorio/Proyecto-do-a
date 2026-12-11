@@ -766,8 +766,7 @@ main { overflow-x: clip; }
 .has-fondo img { mix-blend-mode: normal !important; filter: none !important; }
 .has-fondo::before { display: none; }   /* los rayos de adorno marcarían el borde de la foto */
 
-/* Foto del kit: con su forma (apaisada o cuadrada) y bordes redondeados.
-   Fondo blanco: se funde con el papel; fondo gris de estudio: queda como foto enmarcada */
+/* Foto del kit: con su forma (apaisada o cuadrada), sobre fondo blanco que se funde con el papel */
 .kit__photo { margin: 0; padding: 14px 18px 0; }
 .kit__photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 330px; margin: 0 auto; border-radius: 18px; mix-blend-mode: multiply; }
 .kit--combo .kit__photo img { max-height: 400px; }
