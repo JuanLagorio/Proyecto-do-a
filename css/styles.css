@@ -764,7 +764,9 @@ main { overflow-x: clip; }
 /* Foto con fondo de color propio (productos.js → fondo): entera, sobre ese mismo fondo */
 .has-fondo { background: var(--fondo) !important; }
 .has-fondo img { mix-blend-mode: normal !important; filter: none !important; }
-.has-fondo::before { display: none; }   /* los rayos de adorno marcarían el borde de la foto */
+/* Los destellos van arriba de la foto y multiplicados: se ven igual sobre la foto y sobre
+   el fondo (detrás de la foto marcarían su borde) */
+.card__media.has-fondo::before, .quick__media.has-fondo::before { z-index: 1; mix-blend-mode: multiply; }
 
 /* Foto del kit: con su forma (apaisada o cuadrada), sobre fondo blanco que se funde con el papel */
 .kit__photo { margin: 0; padding: 14px 18px 0; }
