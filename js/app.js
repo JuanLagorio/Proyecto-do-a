@@ -109,7 +109,7 @@
         void main.offsetWidth;
         main.classList.add('page-in');
       }
-      if (!initial) { pageViewed(); meta('PageView'); }
+      if (!initial) pageViewed();
     }
     const behavior = changed || reduced ? 'auto' : 'smooth';
     if (isNum(y)) window.scrollTo(0, y);
@@ -168,7 +168,9 @@
   function pageViewed() { track('page_view', { page_title: document.title, page_location: location.href }); }
 
   /* Píxel de Meta: el código base está en el <head> de index.html y no manda
-     nada sin permiso. Un mismo clic nunca manda dos veces el mismo evento. */
+     nada sin permiso. Un mismo clic nunca manda dos veces el mismo evento.
+     PageView va uno solo por visita (el del <head>): cambiar de sección no
+     suma otro, y Meta igual descarta un segundo PageView en la misma carga. */
   const META = !!window.META_PIXEL_ID && typeof window.fbq === 'function';
   let clickNo = 0, inClick = false, metaClickNo = -1;
   const metaThisClick = new Set();
@@ -185,8 +187,7 @@
       if (metaThisClick.has(k)) return;
       metaThisClick.add(k);
     }
-    if (event === 'PageView') window.fbq('track', 'PageView');
-    else window.fbq('track', event, Object.assign({ currency: 'UYU' }, params));
+    window.fbq('track', event, Object.assign({ currency: 'UYU' }, params));
   }
   /* Líneas del pedido → datos de Meta (los kits van como "kit-cocina", igual que en Google) */
   const metaItem = i => i.kit
