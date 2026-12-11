@@ -19,7 +19,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Caveat:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- ?v= : cambiarlo cada vez que se modifique el CSS o el JS, así los
        celulares no mezclan archivos nuevos con otros viejos guardados -->
-  <link rel="stylesheet" href="css/styles.css?v=20261211">
+  <link rel="stylesheet" href="css/styles.css?v=20261211b">
+
+  <!-- ═══ Píxel de Meta (anuncios de Instagram y Facebook) ═══
+       Código base oficial con una diferencia: el archivo de Meta (fbevents.js)
+       se carga recién cuando la persona acepta las cookies. Hasta entonces los
+       eventos esperan en el navegador y no sale nada hacia Meta.
+       El permiso lo da js/app.js (botón "Aceptar" del aviso de cookies).
+       Sin <noscript>: sin JavaScript no hay forma de pedir permiso. -->
+  <script>
+    window.META_PIXEL_ID = '3080257092346937';
+    window.DONASOL_COOKIES = 'donasol.cookies.v2';   // la misma clave que usa js/app.js
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    f.loadMetaPixel=function(){if(t)return;t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq.disablePushState = true;                     // cada sección (#tienda, #kits…) la avisa js/app.js
+    fbq('set', 'autoConfig', false, META_PIXEL_ID);  // solo nuestros eventos, sin los automáticos de Meta
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+    try { if (JSON.parse(localStorage.getItem(DONASOL_COOKIES)) === 'si') loadMetaPixel(); } catch (e) {}
+  </script>
 
   <script type="application/ld+json">
   {
@@ -648,6 +670,40 @@
   </div>
 </section>
 
+<!-- ═══════════ Privacidad ═══════════
+     Se abre desde el pie de página y desde el aviso de cookies -->
+<section class="privacy section section--first" id="privacidad" data-page="privacidad" data-title="Privacidad">
+  <div class="wrap">
+    <p class="kicker">Privacidad</p>
+    <h2 class="h2">Qué medimos<br>y cómo.</h2>
+
+    <div class="privacy__body">
+      <h3>Quiénes somos</h3>
+      <p>Doña Sol de Levin y Levin, Lauro Müller 2008, Montevideo. Somos los responsables de los datos de esta página.</p>
+
+      <h3>Qué medimos</h3>
+      <p>Solo si aceptás las cookies: cuántas visitas tiene la página, qué secciones y productos se miran, qué se busca, qué se suma al pedido y si el pedido se envía. Lo usamos para mejorar la página y para saber si nuestros anuncios funcionan.</p>
+
+      <h3>Con qué herramientas</h3>
+      <ul>
+        <li><b>Google Analytics</b> (Google): visitas y uso de la tienda.</li>
+        <li><b>Microsoft Clarity</b> (Microsoft): cómo se usa la página, con clics y desplazamiento.</li>
+        <li><b>Píxel de Meta</b> (Facebook e Instagram): para medir nuestros anuncios.</li>
+      </ul>
+      <p>Cada herramienta guarda sus propias cookies en tu navegador.</p>
+
+      <h3>Tu pedido</h3>
+      <p>El nombre, la dirección y los comentarios que ponés al armar el pedido quedan guardados solo en tu navegador, para que no tengas que escribirlos de nuevo. Nos llegan únicamente por WhatsApp cuando enviás el pedido, y no se los pasamos a esas herramientas.</p>
+
+      <h3>Si no aceptás</h3>
+      <p>Con "No, gracias" no se usan cookies de medición ni se avisa nada a Meta. Podés cambiar tu respuesta cuando quieras con el botón <button class="privacy__link" type="button" data-cookies-open>Cookies</button>, al pie de la página.</p>
+
+      <h3>Ver o borrar tus datos</h3>
+      <p>Escribinos a <a href="mailto:donasol@adinet.com.uy">donasol@adinet.com.uy</a> o por WhatsApp al <a href="https://wa.me/59892747716" data-wa target="_blank" rel="noopener"><span data-wa-number>092 747 716</span></a> y pedinos ver, corregir o borrar tus datos, como marca la Ley 18.331 de Protección de Datos Personales. Las cookies también las podés borrar desde tu navegador.</p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ═══════════ Pie ═══════════ -->
@@ -695,6 +751,7 @@
   <div class="wrap foot__legal">
     <span>© <span data-year>2026</span> Doña Sol de Levin y Levin · Industria uruguaya</span>
     <span class="foot__links">
+      <a class="foot__top" href="#privacidad">Privacidad</a>
       <button class="foot__top" type="button" data-cookies-open>Cookies</button>
       <button class="foot__top" type="button" data-top>Volver arriba ↑</button>
     </span>
@@ -714,10 +771,10 @@
 
 <!-- Aviso de cookies: lo muestra js/app.js si hay métricas configuradas -->
 <section class="cookies" id="cookies" aria-label="Aviso de cookies" hidden>
-  <p>Usamos cookies para saber cuánta gente visita la página y qué productos busca, así la vamos mejorando. No las usamos para publicidad.</p>
+  <p><b>¿Nos dejás usar cookies?</b> Las usamos para contar las visitas y medir nuestros anuncios de Instagram y Facebook. <a href="#privacidad">Más información</a></p>
   <div class="cookies__btns">
     <button class="btn btn--ghost" type="button" data-cookies="no">No, gracias</button>
-    <button class="btn btn--red" type="button" data-cookies="si">Aceptar</button>
+    <button class="btn btn--red cookies__ok" type="button" data-cookies="si">Aceptar</button>
   </div>
 </section>
 
@@ -833,7 +890,7 @@
   </div>
 </dialog>
 
-<script src="js/productos.js?v=20261211"></script>
-<script src="js/app.js?v=20261211"></script>
+<script src="js/productos.js?v=20261211b"></script>
+<script src="js/app.js?v=20261211b"></script>
 </body>
 </html>

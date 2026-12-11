@@ -109,7 +109,7 @@
         void main.offsetWidth;
         main.classList.add('page-in');
       }
-      if (!initial) pageViewed();
+      if (!initial) { pageViewed(); meta('PageView'); }
     }
     const behavior = changed || reduced ? 'auto' : 'smooth';
     if (isNum(y)) window.scrollTo(0, y);
@@ -157,7 +157,8 @@
      Hasta que la persona acepta el aviso de cookies, Google mide sin
      guardar cookies (modo de consentimiento) y Clarity no se carga. */
   const AN = D.analitica || {};
-  const CONSENT_KEY = 'donasol.cookies.v1';
+  // v2: desde que está el píxel de Meta se le vuelve a preguntar a todos una vez
+  const CONSENT_KEY = window.DONASOL_COOKIES || 'donasol.cookies.v2';
   let consent = store.get(CONSENT_KEY, null);   // 'si' | 'no' | null = todavía no respondió
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -165,6 +166,45 @@
   /* Google no registra solo los cambios de #sección: cada página se avisa a mano
      (showPage la llama al cambiar de sección; la primera la manda gtag config) */
   function pageViewed() { track('page_view', { page_title: document.title, page_location: location.href }); }
+
+  /* Píxel de Meta: el código base está en el <head> de index.html y no manda
+     nada sin permiso. Un mismo clic nunca manda dos veces el mismo evento. */
+  const META = !!window.META_PIXEL_ID && typeof window.fbq === 'function';
+  let clickNo = 0, inClick = false, metaClickNo = -1;
+  const metaThisClick = new Set();
+  document.addEventListener('click', () => {
+    clickNo++;
+    inClick = true;
+    setTimeout(() => { inClick = false; }, 0);
+  }, true);
+  function meta(event, params, key = '') {
+    if (!META) return;
+    if (inClick) {
+      if (metaClickNo !== clickNo) { metaThisClick.clear(); metaClickNo = clickNo; }
+      const k = `${event}|${key}`;
+      if (metaThisClick.has(k)) return;
+      metaThisClick.add(k);
+    }
+    if (event === 'PageView') window.fbq('track', 'PageView');
+    else window.fbq('track', event, Object.assign({ currency: 'UYU' }, params));
+  }
+  /* Líneas del pedido → datos de Meta (los kits van como "kit-cocina", igual que en Google) */
+  const metaItem = i => i.kit
+    ? { id: `kit-${i.kit}`, name: kitById[i.kit].nombre, price: kitPrice(kitById[i.kit]), q: i.q }
+    : { id: i.id, name: `${byId[i.id].nombre} (${i.t})`, price: priceOf(i.id, i.t), q: i.q };
+  function metaContent(list) {
+    const items = list.map(metaItem);
+    const out = {
+      content_type: 'product',
+      content_ids: items.map(x => x.id),
+      contents: items.map(x => isNum(x.price) ? { id: x.id, quantity: x.q, item_price: x.price } : { id: x.id, quantity: x.q }),
+      num_items: items.reduce((a, x) => a + x.q, 0)
+    };
+    if (items.length === 1) out.content_name = items[0].name;
+    const priced = items.filter(x => isNum(x.price));
+    if (priced.length) out.value = priced.reduce((a, x) => a + x.price * x.q, 0);
+    return out;
+  }
 
   function loadScript(src) {
     const s = document.createElement('script');
@@ -201,9 +241,14 @@
     if (v === 'si' && was !== 'si') pageViewed();
     if (v === 'si') loadClarity();
     else if (window.clarity) window.clarity('consent', false);
+    // Meta: con permiso se carga el píxel y salen los eventos que esperaban
+    if (META) {
+      if (v === 'si') { window.loadMetaPixel(); window.fbq('consent', 'grant'); }
+      else window.fbq('consent', 'revoke');
+    }
     cookiesBox.hidden = true;
   }
-  if ((AN.google || AN.clarity) && !consent) cookiesBox.hidden = false;
+  if ((AN.google || AN.clarity || META) && !consent) cookiesBox.hidden = false;
   cookiesBox.addEventListener('click', e => {
     const b = e.target.closest('[data-cookies]');
     if (b) setConsent(b.dataset.cookies);
@@ -235,10 +280,10 @@
     if (!a || a.id === 'sendOrder' || a.id === 'sentAgain') return;
     const href = a.getAttribute('href');
     const host = a.closest('[id]');
-    track('contacto', {
-      metodo: href.startsWith('tel:') ? 'telefono' : href.startsWith('mailto:') ? 'email' : href.includes('instagram.com/') ? 'instagram' : 'whatsapp',
-      ubicacion: (host && host.id) || a.classList[0] || ''
-    });
+    const metodo = href.startsWith('tel:') ? 'telefono' : href.startsWith('mailto:') ? 'email' : href.includes('instagram.com/') ? 'instagram' : 'whatsapp';
+    const ubicacion = (host && host.id) || a.classList[0] || '';
+    track('contacto', { metodo, ubicacion });
+    if (metodo !== 'instagram') meta('Contact', { content_name: metodo, content_category: ubicacion });
   });
 
   /* ─── Diálogos ───────────────────────────────────────────────── */
@@ -340,6 +385,10 @@
     store.set(CART_KEY, cart);
     onCartChange();
     if (q !== before) track(q > before ? 'add_to_cart' : 'remove_from_cart', gaList([Object.assign({}, line, { q: Math.abs(q - before) })]));
+    if (q > before) {
+      const added = Object.assign({}, line, { q: q - before });
+      meta('AddToCart', Object.assign(metaContent([added]), { quantity: q - before }), line.kit ? `kit-${line.kit}` : `${line.id}|${line.t}`);
+    }
   }
   const setQty = (id, t, q) => setLine({ id, t }, q);
   const addOne = (id, t) => setQty(id, t, qtyOf(id, t) + 1);
@@ -582,6 +631,7 @@
     renderQuick(true);
     openDialog(quick);
     track('view_item', gaList([{ id, t: sizeOf(p), q: 1 }]));
+    meta('ViewContent', metaContent([{ id, t: sizeOf(p), q: 1 }]), id);
   }
 
   function renderQuick(full) {
@@ -728,6 +778,16 @@
     recargaPrice.hidden = true;
   }
   $$('[data-wa-kits]').forEach(a => { a.href = waUrl('¡Hola, Doña Sol! Quería encargar botellas de 1 L.'); });
+
+  // Meta: "vio el kit" la primera vez que cada kit queda a la vista
+  if (META && 'IntersectionObserver' in window) {
+    const seenKits = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      seenKits.unobserve(en.target);
+      meta('ViewContent', metaContent([{ kit: en.target.dataset.kit, q: 1 }]), en.target.dataset.kit);
+    }), { threshold: .5 });
+    $$('.kit', kitsGrid).forEach(el => seenKits.observe(el));
+  }
 
   const syncKits = () => $$('.kit', kitsGrid).forEach(el => {
     const q = lineQty({ kit: el.dataset.kit });
@@ -955,6 +1015,7 @@
     toastEl.classList.remove('is-on');
     renderCart();
     openDialog(drawer);
+    if (cart.length) meta('InitiateCheckout', metaContent(cart));
   }
   document.addEventListener('click', e => {
     if (e.target.closest('[data-open-cart]')) openCart();
@@ -1110,6 +1171,8 @@
     if (trackedOrder !== orderCode) {
       trackedOrder = orderCode;
       track('purchase', Object.assign({ transaction_id: orderCode, tipo_cliente: f.tipo }, gaList(cart)));
+      // Meta: el pedido sale por WhatsApp = Lead (se manda antes de que se abra WhatsApp)
+      meta('Lead', metaContent(cart));
     }
     setTimeout(() => { sent = true; renderCart(); }, 350);
   });
