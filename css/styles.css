@@ -768,7 +768,8 @@ main { overflow-x: clip; }
    el fondo (detrás de la foto marcarían su borde) */
 .card__media.has-fondo::before, .quick__media.has-fondo::before { z-index: 1; mix-blend-mode: multiply; }
 
-/* Foto del kit: con su forma (apaisada o cuadrada), sobre fondo blanco que se funde con el papel */
+/* Foto del kit: con su forma (apaisada o cuadrada) y bordes redondeados.
+   Fondo blanco: se funde con el papel; fondo gris de estudio: queda como foto enmarcada (sin recortar) */
 .kit__photo { margin: 0; padding: 14px 18px 0; }
 .kit__photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 330px; margin: 0 auto; border-radius: 18px; mix-blend-mode: multiply; }
 .kit--combo .kit__photo img { max-height: 400px; }
