@@ -369,9 +369,9 @@ window.DONASOL = {
     {
       id: 'colores', nombre: 'Sistema 5 Colores', para: 'Ordená tu limpieza', lema: 'Un color para cada zona', color: 'tinta',
       precio: 990, porSeparado: 1095,
-      desc: 'Un color por zona: nadie limpia la cocina con el paño del baño. Trae 5 productos de 1 L, 5 microfibras de colores y un cartel.',
+      desc: 'Un color por zona: nadie limpia la cocina con el paño del baño. Trae 5 productos de 1 L y 5 microfibras de colores.',
       items: [['Inodoros', 'Lavandina', 'rojo'], ['Resto del baño', 'Desodorante bactericida', 'naranja'], ['Cocina', 'Desengrasante', 'amarillo'], ['Mesas y general', 'Multiuso cítrico', 'verde'], ['Vidrios y espejos', 'Limpiavidrios', 'azul']],
-      incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante, multiuso cítrico y limpiavidrios), 5 microfibras de colores y cartel'
+      incluye: '5 botellas de 1 L (lavandina, desodorante bactericida, desengrasante, multiuso cítrico y limpiavidrios) y 5 microfibras de colores'
     },
     {
       id: 'gondola', nombre: 'Kit Góndola', para: 'Para almacenes y kioscos', lema: 'Doña Sol en tu estante', color: 'verde',
