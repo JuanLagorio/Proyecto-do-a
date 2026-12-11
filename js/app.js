@@ -32,6 +32,9 @@
   /* Botellas (1 L, 500 ml…): precio fijo en productos.js, por encargue o en la fábrica */
   const isBottle = s => !!s && isNum(s.botella);
   const bottleLine = (id, t) => isBottle(sizeObj(id, t)) ? 'Por encargue o en la fábrica' : '';
+  /* Foto según el tamaño: si el tamaño elegido tiene foto propia (la botella), se ve esa.
+     Las fotos de botella son verticales: sin zoom propio van casi sin agrandar, para no cortar la tapa */
+  const look = (p, t) => { const s = sizeObj(p.id, t); return s && s.img ? { img: s.img, zoom: s.zoom || (s.cover ? null : 1.05), cover: s.cover, fondo: s.fondo } : p; };
   let hasPrices = false;
 
   /* Kits de a litro: precio fijo, puesto en productos.js (esos tamaños no están en el panel) */
@@ -445,12 +448,13 @@
 
   function cardHTML(p, i) {
     const t = sizeOf(p);
+    const L = look(p, t);
     return `
       <article class="card${inCart(p.id) ? ' in-cart' : ''}" data-id="${p.id}" style="--i:${i % 12};--tint:${tintOf(p)}">
-        <button class="card__media${p.cover ? ' card__media--cover' : ''}" type="button" data-act="quick" aria-label="Ver detalles de ${esc(p.nombre)}">
+        <button class="card__media${L.cover ? ' card__media--cover' : ''}${L.fondo ? ' has-fondo' : ''}"${L.fondo ? ` style="--fondo:${L.fondo}"` : ''} type="button" data-act="quick" aria-label="Ver detalles de ${esc(p.nombre)}">
           <span class="card__cat">${esc(D.categorias[p.cat])}</span>
           <span class="card__check" aria-hidden="true">${ICON('i-check')}</span>
-          <img src="${p.img}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"${zoomAttr(p)}>
+          <img src="${L.img}" alt="${esc(p.nombre)}" loading="lazy" decoding="async"${zoomAttr(L)}>
         </button>
         <div class="card__body">
           <h3 class="card__name" data-act="quick">${esc(p.nombre)}</h3>
@@ -486,6 +490,14 @@
     if (price) price.textContent = priceText(p.id, t);
     const bottle = $('.card__bottle', card);
     if (bottle) { const b = bottleLine(p.id, t); bottle.hidden = !b; $('span', bottle).textContent = b; }
+    const L = look(p, t), media = $('.card__media', card), im = $('img', media);
+    if (im.getAttribute('src') !== L.img) {
+      im.src = L.img;
+      im.style.cssText = L.zoom ? `--z:${L.zoom}` : '';
+      media.classList.toggle('card__media--cover', !!L.cover);
+      media.classList.toggle('has-fondo', !!L.fondo);
+      media.style.cssText = L.fondo ? `--fondo:${L.fondo}` : '';
+    }
   }
 
   const countCat = c => D.productos.filter(p => p.cat === c).length;
@@ -592,7 +604,7 @@
         break;
       case 'add':
         addOne(p.id, t);
-        flyFrom($('.card__media img', card), p);
+        flyFrom($('.card__media img', card), look(p, t));
         toastAdded(p, t);
         focusIn($('.buy', card), 'inc');
         break;
@@ -623,8 +635,6 @@
     if (!p) return;
     quickId = id;
     quick.style.setProperty('--tint', tintOf(p));
-    quickMedia.className = 'quick__media' + (p.cover ? ' is-cover' : '');
-    quickMedia.innerHTML = `<img src="${p.img}" alt="${esc(p.nombre)}"${zoomAttr(p, .95)}>`;
     $('#quickCat').textContent = D.categorias[p.cat];
     $('#quickName').textContent = p.nombre;
     $('#quickDesc').textContent = p.desc;
@@ -645,6 +655,12 @@
         : p.tamanos.map(s => `<button type="button" class="size" data-act="size" data-size="${esc(s.t)}" aria-pressed="${s.t === t}">${esc(s.t)}</button>`).join('');
     } else {
       $$('.size[data-size]', quickSizes).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === t)));
+    }
+    const L = look(p, t), qi = $('img', quickMedia);
+    if (full || !qi || qi.getAttribute('src') !== L.img) {
+      quickMedia.className = 'quick__media' + (L.cover ? ' is-cover' : '') + (L.fondo ? ' has-fondo' : '');
+      quickMedia.style.cssText = L.fondo ? `--fondo:${L.fondo}` : '';
+      quickMedia.innerHTML = `<img src="${L.img}" alt="${esc(p.nombre)}"${zoomAttr(L, .95)}>`;
     }
     const pr = priceOf(p.id, t);
     $('#quickPrice').textContent = hasPrices ? (isNum(pr) ? money(pr) : 'Precio a confirmar') : '';
@@ -734,6 +750,7 @@
           </p>
         </header>
         ${franja.length ? `<div class="kit__stripe" aria-hidden="true">${franja.join('')}</div>` : ''}
+        ${k.img ? `<figure class="kit__photo"><img src="${esc(k.img)}" alt="Los productos del ${esc(k.nombre)}" loading="lazy" decoding="async"></figure>` : ''}
         <div class="kit__body">
           ${k.desc ? `<p class="kit__desc">${esc(k.desc)}</p>` : ''}
           ${kitContentHTML(k)}
@@ -961,7 +978,7 @@
     if (!p) return;
     const t = sizeOf(p);
     addOne(p.id, t);
-    flyFrom($('img.is-on', porthole), p);
+    flyFrom($('img.is-on', porthole), look(p, t));
     toastAdded(p, t);
   });
   heroPlay();
@@ -995,13 +1012,13 @@
   let toastTimer;
   function toast(html, p) {
     toastEl.innerHTML =
-      (p ? `<span class="toast__img${p.cover ? ' is-cover' : ''}"><img src="${p.img}" alt=""></span>` : '') +
+      (p ? `<span class="toast__img${p.cover ? ' is-cover' : ''}${p.fondo ? ' has-fondo' : ''}"${p.fondo ? ` style="--fondo:${p.fondo}"` : ''}><img src="${p.img}" alt=""></span>` : '') +
       `<span class="toast__txt">${html}</span><button type="button" data-open-cart>Ver pedido</button>`;
     toastEl.classList.add('is-on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2800);
   }
-  const toastAdded = (p, t) => toast(`Agregaste <b>${esc(p.nombre)}</b> · ${esc(t)}`, p);
+  const toastAdded = (p, t) => toast(`Agregaste <b>${esc(p.nombre)}</b> · ${esc(t)}`, look(p, t));
 
   /* ─── Carrito: panel ─────────────────────────────────────────── */
   const drawer = $('#drawer');
@@ -1057,10 +1074,11 @@
         </li>`;
       }
       const p = byId[i.id];
+      const L = look(p, i.t);
       const pr = priceOf(i.id, i.t);
       return `
         <li data-id="${i.id}" data-t="${esc(i.t)}" style="--tint:${tintOf(p)}">
-          <div class="cart-list__img${p.cover ? ' is-cover' : ''}"><img src="${p.img}" alt=""${zoomAttr(p)}></div>
+          <div class="cart-list__img${L.cover ? ' is-cover' : ''}${L.fondo ? ' has-fondo' : ''}"${L.fondo ? ` style="--fondo:${L.fondo}"` : ''}><img src="${L.img}" alt=""${zoomAttr(L)}></div>
           <div>
             <p class="cart-list__name">${esc(p.nombre)}</p>
             <p class="cart-list__meta">${esc(i.t)}${isBottle(sizeObj(i.id, i.t)) ? ' · Por encargue' : ''}${isNum(pr) ? ` · <b>${money(pr * i.q)}</b>` : ''}</p>

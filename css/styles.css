@@ -761,6 +761,14 @@ main { overflow-x: clip; }
   .kit--combo .kit__deal { padding-top: 0; border-top: 0; }
 }
 
+/* Foto con fondo de color propio (productos.js → fondo): entera, sobre ese mismo fondo */
+.has-fondo { background: var(--fondo) !important; }
+.has-fondo img { mix-blend-mode: normal !important; filter: none !important; }
+.has-fondo::before { display: none; }   /* los rayos de adorno marcarían el borde de la foto */
+
+/* Foto del kit (fondo blanco: se funde con el papel de la tarjeta) */
+.kit__photo { margin: 0; padding: 14px 18px 0; }
+.kit__photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; mix-blend-mode: multiply; }
 .kit__body { padding: 22px 28px 4px; display: grid; gap: 16px; align-content: start; }
 .kit__desc { color: var(--ink-2); font-size: .95rem; }
 .kit__list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1.5px dashed var(--line); font-size: .95rem; }
