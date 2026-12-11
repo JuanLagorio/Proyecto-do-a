@@ -763,6 +763,13 @@
         </footer>
       </article>`;
   }).join('');
+  /* Link directo a un kit (por ejemplo donasol.com.uy/#kit-cocina, desde un anuncio):
+     cuando se eligió la página los kits todavía no existían; se vuelve a elegir
+     como primera página (sin contar otra visita) */
+  if (/^#kit-/.test(location.hash) && $(`[id="${CSS.escape(location.hash.slice(1))}"]`, kitsGrid)) {
+    page = null;
+    showPage(location.hash);
+  }
 
   /* Promoción de los kits: cinta, portada y tienda. "Desde" y "ahorrás
      hasta" se calculan con los precios de productos.js. */
