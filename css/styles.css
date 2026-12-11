@@ -766,9 +766,11 @@ main { overflow-x: clip; }
 .has-fondo img { mix-blend-mode: normal !important; filter: none !important; }
 .has-fondo::before { display: none; }   /* los rayos de adorno marcarían el borde de la foto */
 
-/* Foto del kit (fondo blanco: se funde con el papel de la tarjeta) */
+/* Foto del kit: con su forma (apaisada o cuadrada) y bordes redondeados.
+   Fondo blanco: se funde con el papel; fondo gris de estudio: queda como foto enmarcada */
 .kit__photo { margin: 0; padding: 14px 18px 0; }
-.kit__photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; mix-blend-mode: multiply; }
+.kit__photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 330px; margin: 0 auto; border-radius: 18px; mix-blend-mode: multiply; }
+.kit--combo .kit__photo img { max-height: 400px; }
 .kit__body { padding: 22px 28px 4px; display: grid; gap: 16px; align-content: start; }
 .kit__desc { color: var(--ink-2); font-size: .95rem; }
 .kit__list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1.5px dashed var(--line); font-size: .95rem; }
